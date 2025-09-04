@@ -27,42 +27,25 @@ app.listen(port, () => {
   logger.info(`Servidor escuchando en http://localhost:${port}`);
 });
 */
-
-// Importamos Express
 import express from "express";
 
-// Creamos la app
 const app = express();
-
-// Middleware para que Express entienda JSON en el body
 app.use(express.json());
 
-// Puerto donde vamos a escuchar (puede ser 3000 local o el que Render/Ngrok te dé)
 const PORT = process.env.PORT || 3000;
 
-/**
- * Ruta para que Botmaker mande notificaciones de eventos/mensajes.
- * 
- * Cada vez que Botmaker procese un envío o reciba un mensaje de WhatsApp,
- * va a hacer un POST a esta URL con un JSON en el body.
- */
+// Ruta para recibir notificaciones de Botmaker
 app.post("/botmaker/webhook", (req, res) => {
-  // Mostramos en consola todo lo que llega
-  console.log("📩 Nueva notificación de Botmaker:");
+  console.log("📩 Notificación de Botmaker:");
   console.log(JSON.stringify(req.body, null, 2));
-
-  // Siempre respondemos 200 OK para que Botmaker sepa que recibimos el mensaje
   res.sendStatus(200);
 });
 
-/**
- * Ruta de prueba para ver si nuestro server está online
- */
+// Ruta de prueba
 app.get("/", (req, res) => {
-  res.send("✅ Webhook de Botmaker está funcionando");
+  res.send("✅ Webhook de Botmaker funcionando en Render");
 });
 
-// Iniciamos el servidor
 app.listen(PORT, () => {
-  console.log(`🚀 Servidor escuchando en http://localhost:${PORT}`);
+  console.log(`🚀 Server corriendo en puerto ${PORT}`);
 });
